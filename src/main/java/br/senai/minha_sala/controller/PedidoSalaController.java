@@ -1,5 +1,6 @@
 package br.senai.minha_sala.controller;
 
+import br.senai.minha_sala.swagger.docs.PedidoSalaControllerDocs;
 import br.senai.minha_sala.dto.AprovarPedidoSalaRequest;
 import br.senai.minha_sala.dto.LotePedidoSalaRequest;
 import br.senai.minha_sala.dto.LotePedidoSalaResponse;
@@ -24,7 +25,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
 @RequestMapping("/pedidos-sala")
-public class PedidoSalaController {
+public class PedidoSalaController implements PedidoSalaControllerDocs {
     private final PedidoSalaService pedidoSalaService;
 
     /** Inicializa o controller com o serviço responsável pelos pedidos de sala. */
@@ -33,12 +34,14 @@ public class PedidoSalaController {
     }
 
     /** Lista os pedidos de sala cadastrados, com filtro opcional por status. */
+    @Override
     @GetMapping
     public List<PedidoSalaResponse> listar(@RequestParam(required = false) StatusPedido status) {
         return pedidoSalaService.listar(status);
     }
 
     /** Lista apenas os pedidos pendentes acompanhados dos dados completos da aula. */
+    @Override
     @GetMapping("/pendentes")
     public List<PedidoSalaPendenteResponse> listarPendentes() {
         return pedidoSalaService.listarPendentes();
@@ -57,12 +60,14 @@ public class PedidoSalaController {
     }
 
     /** Consulta um pedido de sala pelo ID; retorna 404 se ele não existir. */
+    @Override
     @GetMapping("/{id}")
     public PedidoSalaResponse buscarPorId(@PathVariable Long id) {
         return pedidoSalaService.buscarPorId(id);
     }
 
     /** Cria um novo pedido de sala pendente para o horário informado ou padrão da aula. */
+    @Override
     @PostMapping
     public ResponseEntity<PedidoSalaResponse> criar(@Valid @RequestBody PedidoSalaRequest dados) {
         PedidoSalaResponse criado = pedidoSalaService.criar(dados);
@@ -81,6 +86,7 @@ public class PedidoSalaController {
     }
 
     /** Aprova um pedido de sala pendente e registra a ocupação na sala informada. */
+    @Override
     @PostMapping("/{id}/aprovar")
     public PedidoSalaResponse aprovar(@PathVariable Long id,
                                       @Valid @RequestBody AprovarPedidoSalaRequest dados) {
@@ -88,6 +94,7 @@ public class PedidoSalaController {
     }
 
     /** Recusa um pedido pendente sem ocupar a grade. */
+    @Override
     @PostMapping("/{id}/recusar")
     public PedidoSalaResponse recusar(@PathVariable Long id) {
         return pedidoSalaService.recusar(id);

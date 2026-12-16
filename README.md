@@ -10,6 +10,17 @@ Este repositório contém o backend responsável pelos serviços da aplicação 
 
 Em desenvolvimento.
 
+## Documentação da API
+
+Com a API rodando (`./mvnw.cmd spring-boot:run`), a documentação interativa fica em:
+
+- Swagger UI: <http://localhost:8080/swagger-ui.html>
+- Especificação OpenAPI em JSON: <http://localhost:8080/v3/api-docs>
+
+Para subir a API, testar rotas pelo Swagger e documentar uma rota nova, siga o tutorial em [docs/swagger.md](docs/swagger.md).
+
+As respostas de erro trazem o motivo em `message` (por exemplo, `"Sala não encontrada"`), e os erros de validação trazem os campos recusados em `errors`.
+
 ## API de salas
 
 | Método | Rota | Resultado |

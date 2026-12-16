@@ -1,5 +1,6 @@
 package br.senai.minha_sala.controller;
 
+import br.senai.minha_sala.swagger.docs.NotebookControllerDocs;
 import br.senai.minha_sala.dto.NotebookRequest;
 import br.senai.minha_sala.dto.NotebookResponse;
 import br.senai.minha_sala.dto.StatusNotebookRequest;
@@ -22,7 +23,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/notebooks")
-public class NotebookController {
+public class NotebookController implements NotebookControllerDocs {
     private final NotebookService notebookService;
 
     /** Inicializa o controller com o serviço responsável pelos notebooks. */
@@ -31,18 +32,21 @@ public class NotebookController {
     }
 
     /** Retorna os notebooks cadastrados; o parâmetro opcional status filtra, por exemplo, só os operacionais. */
+    @Override
     @GetMapping
     public List<NotebookResponse> listar(@RequestParam(required = false) StatusNotebook status) {
         return notebookService.listar(status);
     }
 
     /** Consulta um notebook pelo ID; retorna 404 quando ele não existe. */
+    @Override
     @GetMapping("/{id}")
     public NotebookResponse buscarPorId(@PathVariable Long id) {
         return notebookService.buscarPorId(id);
     }
 
     /** Valida e cadastra um notebook, retornando 201 e sua URL no cabeçalho Location. */
+    @Override
     @PostMapping
     public ResponseEntity<NotebookResponse> criar(@Valid @RequestBody NotebookRequest notebook) {
         NotebookResponse criado = notebookService.criar(notebook);
@@ -52,6 +56,7 @@ public class NotebookController {
     }
 
     /** Altera o status do notebook (operacional, em manutenção ou baixado); retorna 404 se ele não existe. */
+    @Override
     @PatchMapping("/{id}/status")
     public NotebookResponse atualizarStatus(@PathVariable Long id, @Valid @RequestBody StatusNotebookRequest dados) {
         return notebookService.atualizarStatus(id, dados.status());
