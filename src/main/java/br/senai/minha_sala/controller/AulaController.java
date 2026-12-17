@@ -3,6 +3,7 @@ package br.senai.minha_sala.controller;
 import br.senai.minha_sala.dto.AulaRequest;
 import br.senai.minha_sala.dto.AulaResponse;
 import br.senai.minha_sala.service.AulaService;
+import br.senai.minha_sala.swagger.docs.AulaControllerDocs;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
@@ -17,7 +18,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
 @RequestMapping("/aulas")
-public class AulaController {
+public class AulaController implements AulaControllerDocs {
     private final AulaService aulaService;
 
     public AulaController(AulaService aulaService) {
@@ -25,16 +26,19 @@ public class AulaController {
     }
 
     @GetMapping
+    @Override
     public List<AulaResponse> listar() {
         return aulaService.listar();
     }
 
     @GetMapping("/{id}")
+    @Override
     public AulaResponse buscarPorId(@PathVariable Long id) {
         return aulaService.buscarPorId(id);
     }
 
     @PostMapping
+    @Override
     public ResponseEntity<AulaResponse> criar(@Valid @RequestBody AulaRequest dados) {
         AulaResponse criada = aulaService.criar(dados);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()

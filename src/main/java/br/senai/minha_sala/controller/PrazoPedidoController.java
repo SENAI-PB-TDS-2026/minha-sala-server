@@ -3,6 +3,7 @@ package br.senai.minha_sala.controller;
 import br.senai.minha_sala.dto.RegraPrazoPedidoRequest;
 import br.senai.minha_sala.dto.RegraPrazoPedidoResponse;
 import br.senai.minha_sala.service.PrazoPedidoService;
+import br.senai.minha_sala.swagger.docs.PrazoPedidoControllerDocs;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/prazo-pedidos-sala")
-public class PrazoPedidoController {
+public class PrazoPedidoController implements PrazoPedidoControllerDocs {
     private final PrazoPedidoService prazoPedidoService;
 
     /** Inicializa o controller com o serviço do prazo semanal de pedidos. */
@@ -23,18 +24,21 @@ public class PrazoPedidoController {
 
     /** Retorna a regra de prazo em vigor. */
     @GetMapping
+    @Override
     public RegraPrazoPedidoResponse consultarVigente() {
         return prazoPedidoService.consultarVigente();
     }
 
     /** Define um novo dia, horário e fuso para o prazo; as regras anteriores ficam no histórico. */
     @PutMapping
+    @Override
     public RegraPrazoPedidoResponse alterar(@Valid @RequestBody RegraPrazoPedidoRequest dados) {
         return prazoPedidoService.alterar(dados);
     }
 
     /** Lista todas as regras já usadas, da mais recente para a mais antiga. */
     @GetMapping("/historico")
+    @Override
     public List<RegraPrazoPedidoResponse> historico() {
         return prazoPedidoService.historico();
     }
